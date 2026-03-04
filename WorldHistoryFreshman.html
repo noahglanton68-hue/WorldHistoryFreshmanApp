@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>World History Interactive Study Application</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Georgia, serif;
+  background:#f4efe2;
+  color:#2b2b2b;
+  line-height:1.6;
+}
+
+header{
+  background:linear-gradient(to right,#1e3a5f,#2c5282);
+  color:#f5d07a;
+  padding:50px 20px;
+  text-align:center;
+}
+
+nav{
+  background:#14213d;
+  padding:15px;
+  text-align:center;
+  position:sticky;
+  top:0;
+}
+
+nav a{
+  color:#f5d07a;
+  text-decoration:none;
+  margin:15px;
+  font-weight:bold;
+}
+
+nav a:hover{color:white;}
+
+.section{
+  padding:60px 12%;
+}
+
+h2{
+  border-bottom:3px solid #c9a227;
+  display:inline-block;
+  padding-bottom:5px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  margin-top:25px;
+}
+
+input{
+  padding:10px;
+  width:300px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  background:#2c5282;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+  margin-top:8px;
+}
+
+button:hover{background:#1e3a5f;}
+
+.match-btn{
+  display:block;
+  background:white;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  box-shadow:0 3px 6px rgba(0,0,0,0.15);
+  cursor:pointer;
+}
+
+.correct{background:#c6f6d5; pointer-events:none;}
+.wrong{background:#fed7d7;}
+
+.quiz-box{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  max-width:600px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+footer{
+  background:#14213d;
+  color:#f5d07a;
+  text-align:center;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>World History Interactive Study Application</h1>
+<p>Comprehensive 9th Grade Learning Resource</p>
+</header>
+
+<nav>
+<a href="#search">Search</a>
+<a href="#content">Study Guide</a>
+<a href="#matching">Matching Game</a>
+<a href="#quiz">Exam Mode</a>
+</nav>
+
+<!-- SEARCH -->
+<div id="search" class="section">
+<h2>Search the Study Guide</h2>
+<input type="text" id="searchInput" placeholder="Search by topic or date..." onkeyup="searchContent()">
+</div>
+
+<!-- STUDY GUIDE -->
+<div id="content" class="section">
+<h2>Comprehensive Historical Study Guide</h2>
+
+<div class="card searchable">
+<h3>Ancient River Valley Civilizations (c. 3500–500 BCE)</h3>
+<p>Civilizations such as Mesopotamia (Tigris and Euphrates Rivers), Egypt (Nile River), Indus Valley (Indus River), and China (Yellow River) developed due to fertile soil and irrigation. These societies created writing systems, laws (Code of Hammurabi c. 1754 BCE), and complex governments.</p>
+</div>
+
+<div class="card searchable">
+<h3>Classical Civilizations (500 BCE–500 CE)</h3>
+<p>Greece developed democracy in Athens (c. 508 BCE). Rome transitioned from Republic (509 BCE) to Empire (27 BCE under Augustus). The Roman Empire fell in 476 CE due to economic issues, invasions, and political instability.</p>
+</div>
+
+<div class="card searchable">
+<h3>Middle Ages (476–1500 CE)</h3>
+<p>After the fall of Rome, Europe entered the feudal period. Feudalism was a land-based system where lords granted fiefs to vassals in exchange for military service. The Black Death (1347–1351) killed roughly one-third of Europe’s population.</p>
+</div>
+
+<div class="card searchable">
+<h3>Renaissance (c. 1300–1600)</h3>
+<p>The Renaissance began in Italy due to trade wealth and rediscovery of classical texts. Humanism emphasized individual potential. Artists like Leonardo da Vinci and Michelangelo studied anatomy and perspective.</p>
+</div>
+
+<div class="card searchable">
+<h3>Age of Exploration (1400s–1600s)</h3>
+<p>European nations sought new trade routes. Christopher Columbus sailed in 1492 under Spain. The Columbian Exchange spread crops, animals, and diseases between hemispheres.</p>
+</div>
+
+<div class="card searchable">
+<h3>Enlightenment & Revolutions (1700s)</h3>
+<p>Philosophers like John Locke promoted natural rights. The American Revolution (1776) and French Revolution (1789) were influenced by Enlightenment ideas.</p>
+</div>
+
+<div class="card searchable">
+<h3>Industrial Revolution (c. 1760–1900)</h3>
+<p>Started in Britain due to coal resources and capital. It shifted society from agrarian to industrial economies and caused urbanization.</p>
+</div>
+
+<div class="card searchable">
+<h3>World War I (1914–1918)</h3>
+<p>Caused by militarism, alliances, imperialism, and nationalism. Triggered by assassination of Archduke Franz Ferdinand. Treaty of Versailles (1919) punished Germany.</p>
+</div>
+
+<div class="card searchable">
+<h3>World War II (1939–1945)</h3>
+<p>Started when Germany invaded Poland in 1939. Ended with Allied victory and atomic bombs dropped on Hiroshima and Nagasaki in 1945.</p>
+</div>
+
+</div>
+
+<!-- MATCHING -->
+<div id="matching" class="section">
+<h2>Vocabulary Matching Game</h2>
+<div style="display:flex;gap:40px;flex-wrap:wrap;">
+<div id="terms"></div>
+<div id="definitions"></div>
+</div>
+<p id="matchScore"></p>
+<button onclick="initMatching()">Restart Game</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+<h2>Exam Mode</h2>
+<div class="quiz-box">
+<p id="question"></p>
+<div id="answers"></div>
+<p id="quizScore"></p>
+<button onclick="restartQuiz()">Restart Quiz</button>
+</div>
+</div>
+
+<footer>
+<p>Created for Academic Study | World History Project</p>
+</footer>
+
+<script>
+
+/* SEARCH */
+function searchContent(){
+let input=document.getElementById("searchInput").value.toLowerCase();
+let cards=document.querySelectorAll(".searchable");
+cards.forEach(card=>{
+let text=card.innerText.toLowerCase();
+card.style.display=(text.includes(input))?"block":"none";
+});
+}
+
+/* MATCHING */
+const pairs={
+"Feudalism":"Land-for-service system of the Middle Ages",
+"Humanism":"Renaissance focus on human potential",
+"Industrialization":"Shift to machine production",
+"Imperialism":"Extending power over foreign lands"
+};
+
+let selected=null,scoreMatch=0,locked=[];
+
+function initMatching(){
+selected=null; scoreMatch=0; locked=[];
+document.getElementById("matchScore").innerText="Score: 0/"+Object.keys(pairs).length;
+let termsDiv=document.getElementById("terms");
+let defsDiv=document.getElementById("definitions");
+termsDiv.innerHTML=""; defsDiv.innerHTML="";
+
+let defs=Object.values(pairs).sort(()=>Math.random()-0.5);
+
+for(let term in pairs){
+let btn=document.createElement("div");
+btn.className="match-btn";
+btn.innerText=term;
+btn.onclick=()=>selected=term;
+termsDiv.appendChild(btn);
+}
+
+defs.forEach(def=>{
+let btn=document.createElement("div");
+btn.className="match-btn";
+btn.innerText=def;
+btn.onclick=()=>{
+if(selected && pairs[selected]===def && !locked.includes(def)){
+btn.classList.add("correct");
+locked.push(def);
+scoreMatch++;
+document.getElementById("matchScore").innerText="Score: "+scoreMatch+"/"+Object.keys(pairs).length;
+}
+else{
+btn.classList.add("wrong");
+setTimeout(()=>btn.classList.remove("wrong"),500);
+}
+};
+defsDiv.appendChild(btn);
+});
+}
+
+initMatching();
+
+/* QUIZ */
+const quiz=[
+{q:"Which river was central to Ancient Egyptian civilization?",a:["Amazon","Nile","Yangtze","Danube"],c:1},
+{q:"In what year did the Roman Empire fall?",a:["1492","476","1066","1789"],c:1},
+{q:"What system structured medieval Europe?",a:["Democracy","Feudalism","Republic","Socialism"],c:1},
+{q:"When did the Renaissance begin?",a:["1300","500","1800","1945"],c:0},
+{q:"What year did Columbus sail?",a:["1776","1492","1914","1607"],c:1},
+{q:"Which revolution began in 1789?",a:["American","French","Russian","Industrial"],c:1},
+{q:"Where did the Industrial Revolution begin?",a:["France","USA","Britain","Germany"],c:2},
+{q:"What ended WWI?",a:["Treaty of Paris","Treaty of Versailles","NATO","League of Nations"],c:1},
+{q:"WWII began in what year?",a:["1914","1939","1945","1929"],c:1},
+{q:"Black Death years?",a:["1200-1205","1347-1351","1600-1605","1500-1510"],c:1},
+{q:"Augustus became emperor in?",a:["509 BCE","27 BCE","476 CE","1492"],c:1},
+{q:"Magna Carta signed?",a:["1215","1492","1776","1066"],c:0}
+];
+
+let current=0,scoreQuiz=0;
+
+function loadQ(){
+let q=quiz[current];
+document.getElementById("question").innerText=q.q;
+let ansDiv=document.getElementById("answers");
+ansDiv.innerHTML="";
+q.a.forEach((opt,i)=>{
+let btn=document.createElement("button");
+btn.innerText=opt;
+btn.onclick=()=>checkQ(i);
+ansDiv.appendChild(btn);
+ansDiv.appendChild(document.createElement("br"));
+});
+}
+
+function checkQ(i){
+if(i===quiz[current].c){scoreQuiz++;}
+current++;
+if(current<quiz.length){loadQ();}
+else{
+document.getElementById("question").innerText="Exam Complete";
+document.getElementById("answers").innerHTML="";
+document.getElementById("quizScore").innerText="Final Score: "+scoreQuiz+"/"+quiz.length;
+}
+}
+
+function restartQuiz(){
+current=0; scoreQuiz=0;
+document.getElementById("quizScore").innerText="";
+loadQ();
+}
+
+loadQ();
+
+</script>
+
+</body>
+</html>
